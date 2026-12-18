@@ -100,6 +100,9 @@ Légende : `- [ ]` à faire · `- [~]` en cours · `- [x]` terminé (avec résum
 - [x] 9.5 Interrupteur « en construction » + repo public + Pages (2026-12-18)
   - ✔ `EN_CONSTRUCTION` dans `src/config.ts` : `noindex` partout, pas de sitemap dans robots.txt (pas de `Disallow`, pour que le `noindex` soit lu). Repo public, Pages en « GitHub Actions », workflows en écriture.
 
+- [x] 9.6 Retrait d'ESLint et Stylelint (2026-12-18)
+  - ✔ 9 dépendances et 2 fichiers de config en moins ; `npm run lint` = `prettier --check`. Restent : Prettier, Vitest, astro check, build + check-base. L'étape 1.5 n'est plus d'actualité.
+
 ## Phase 10 — Effets (plus tard)
 
 - [ ] 10.1 Lightbox `<dialog>` accessible (piège de focus, Échap, retour du focus)

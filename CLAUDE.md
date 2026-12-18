@@ -33,14 +33,14 @@ collections (Zod, `image()`) · sharp · `@astrojs/sitemap` · Node 24.
   robots.txt sans sitemap. Le passer à `false` au lancement, puis déclarer le site dans Search Console.
 - **E-mail** : encodé en entités HTML (pas de JS).
 - **Police** : Cormorant Garamond 500, sous-ensemble latin, `@fontsource`, préchargée.
-- **ESLint 10** + `eslint-plugin-jsx-a11y-x` (fork : `eslint-plugin-jsx-a11y` ne supporte pas
-  ESLint 10, requis par `eslint-plugin-astro` 3). `role="list"` autorisé sur `ul`.
-- **TypeScript 6.0** et non 7 : `@astrojs/check` et `typescript-eslint` ne supportent pas encore 7.
+- **TypeScript 6.0** et non 7 : `@astrojs/check` ne supporte pas encore 7.
 - **`astro preview`** est un démon unique en Astro 7. Arrêter un preview resté actif :
   `npx astro preview stop`.
 - **Allègement (2026-12-18)** : Playwright, axe et Lighthouse CI retirés (ils embarquaient
   Chrome). Accessibilité et performances se vérifient à la main (Lighthouse DevTools, axe DevTools)
-  sur `build` + `preview`. Gardés : ESLint (règles a11y), Prettier, Stylelint, Vitest, astro check.
+  sur `build` + `preview`. Gardés : Prettier, Vitest, astro check.
+  ESLint et Stylelint retirés aussi (même jour) : `npm run lint` = `prettier --check`. Sans
+  Stylelint, rien n'empêche plus une couleur en dur : n'en écrire que dans `tokens.css`.
 - **Optimisation CI** (`scripts/optimize-images.mjs`) : garde le format et le nom (les fiches y
   font référence), idempotente (seuil de gain 10 %), traite aussi les petites images qui ont des
   EXIF/GPS.

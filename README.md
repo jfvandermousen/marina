@@ -21,7 +21,7 @@ npm run dev      # http://localhost:4321/marina/
 | `npm run build`                                 | Build dans `dist/` + vérification que tous les liens internes respectent le `base` |
 | `npm run preview`                               | Sert `dist/`                                                                       |
 | `npm run check`                                 | `astro check` (TypeScript strict)                                                  |
-| `npm run lint` / `npm run format`               | ESLint + Stylelint + Prettier                                                      |
+| `npm run lint` / `npm run format`               | Prettier (vérification / correction de la mise en forme)                           |
 | `npm test`                                      | Tests unitaires Vitest (grille, données, images, contrastes)                       |
 | `npm run import -- "/dossier" [--date-fichier]` | Importe des images depuis le disque (voir plus bas)                                |
 | `npm run optimize-images`                       | Optimise `src/assets/collages/` (lancé par la CI)                                  |
