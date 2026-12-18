@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base titre="Page introuvable" noindex>
+  <div class="introuvable">
+    <h1 class="introuvable__titre">Ceci n'est pas une page.</h1>
+    <p>L'adresse demandée n'existe pas, ou plus.</p>
+    <p>
+      <a href={url()}>Retour à la galerie</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .introuvable {
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding: var(--space-5) var(--page-padding);
+    text-align: center;
+  }
+
+  .introuvable__titre {
+    margin-block-end: var(--space-3);
+    font-family: var(--font-serif);
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-title);
+    line-height: var(--line-height-tight);
+  }
+</style>

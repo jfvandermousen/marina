@@ -1,0 +1,105 @@
+name: Déploiement
+
+# Chaque push sur main (dont les enregistrements faits dans Pages CMS) :
+#   1. optimise les images trop grandes/lourdes ou avec EXIF, et les recommite ;
+#   2. lance la CI complète sur ce commit ;
+#   3. construit et déploie sur GitHub Pages si la CI passe.
+#
+# Pas de boucle possible :
+#   - un commit poussé avec GITHUB_TOKEN ne déclenche aucun nouveau workflow ;
+#   - scripts/optimize-images.mjs est idempotent (2e passage = aucune modification) ;
+#   - le commit d'optimisation est de toute façon ignoré s'il vient du bot.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# Plusieurs enregistrements d'affilée : un seul déploiement à la fois, et
+# GitHub ne garde en attente que le plus récent.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  optimize-images:
+    name: Optimiser les images
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # seul job autorisé à écrire dans le repo
+    outputs:
+      sha: ${{ steps.commit.outputs.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Optimiser src/assets/collages
+        id: optimize
+        if: github.actor != 'github-actions[bot]'
+        run: npm run optimize-images
+
+      - name: Recommiter les images optimisées
+        id: commit
+        if: steps.optimize.outputs.modifiees != '' && steps.optimize.outputs.modifiees != '0'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/assets/collages
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "chore(images): optimisation automatique de ${{ steps.optimize.outputs.modifiees }} image(s)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  ci:
+    name: CI
+    needs: optimize-images
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.optimize-images.outputs.sha }}
+
+  build:
+    name: Build
+    needs: [optimize-images, ci]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.optimize-images.outputs.sha }}
+          persist-credentials: false
+
+      - name: Build et artefact Pages
+        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
+
+  deploy:
+    name: Déployer
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

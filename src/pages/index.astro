@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Galerie from '../components/Galerie.astro';
+import { getOeuvres, getReglages } from '../lib/content';
+import { galerieJsonLd } from '../lib/jsonld';
+
+const oeuvres = await getOeuvres();
+const reglages = await getReglages();
+const site = Astro.site ?? new URL(Astro.url.origin);
+const jsonLd = galerieJsonLd(reglages, oeuvres, new URL(Astro.url.pathname, site).href);
+---
+
+<Base ogImage={oeuvres[0]?.image} jsonLd={jsonLd}>
+  <Galerie oeuvres={oeuvres} />
+</Base>

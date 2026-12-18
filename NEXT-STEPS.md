@@ -1,0 +1,47 @@
+# NEXT STEPS
+
+_Mis à jour le 2026-12-18 — phases 1 à 9 terminées, outillage allégé (9.4)._
+
+## 1. Pour Claude Code
+
+1. Après la première mise en ligne : vérifier les deux workflows sur GitHub (premier run de
+   `deploy.yml`, recommit d'images, absence de boucle) et corriger si besoin.
+2. Après le premier ajout réel dans Pages CMS : confirmer le chemin écrit par Pages CMS
+   (`image: ../../assets/collages/…`), les miniatures dans la liste et le nom de fichier généré.
+3. Avec les vraies œuvres : régler `SPANS` / `SEUILS` dans `src/lib/layout.ts` (trous de la
+   grille), puis vérifier à la main sur `build` + `preview` : largeurs 320→1920 px, zoom 200 %,
+   Lighthouse DevTools (mobile), axe DevTools.
+4. Supprimer les 12 œuvres de test (`src/content/oeuvres/*.md`, `src/assets/collages/*.jpg`,
+   `scripts/import-manifest.json`) quand les vraies images sont importées.
+5. Phase 10 — effets : lightbox `<dialog>` d'abord, puis apparitions au scroll, puis transitions.
+
+## 2. Pour moi
+
+- Travail à distance (jusqu'à début janvier 2027) : sessions cloud sur claude.ai/code, repo
+  `jfvandermousen/marina`. `.claude/settings.json` lance `npm ci` au démarrage d'une session cloud.
+
+- Vérifier une fois à la main l'accessibilité et Lighthouse (DevTools) avant la mise en ligne
+  (les tests automatiques axe/Lighthouse ont été retirés).
+- Lancer `actionlint` sur `.github/workflows/` (je n'ai pas pu le télécharger).
+- Settings > Pages > Source : « GitHub Actions ».
+- Settings > Actions > General > Workflow permissions : « Read and write permissions ».
+- Connecter le repo sur app.pagescms.org et inviter l'artiste par e-mail.
+- Déclarer `https://jfvandermousen.github.io/marina/` dans Google Search Console.
+- Importer les vraies images : `npm run import -- "/chemin/du/dossier"` (option `--date-fichier`).
+- Remplir `reglages.json` (e-mail, Instagram) et `a-propos.md`, ou laisser l'artiste le faire.
+- Remplacer `[PRÉNOM À COMPLÉTER]` dans `GUIDE-ARTISTE.md`.
+- Valider le design : police Cormorant Garamond 500, fond ciel `#f4f8fc`, favicon (nuage).
+
+## 3. Questions ouvertes et idées
+
+- Nom des fiches créées dans Pages CMS : `AAAA-MM-JJ-HHMMSS.md` (toujours unique). Un nom basé
+  sur le titre serait plus lisible, mais le titre est facultatif. À revoir après essai.
+- Les images carrées « héros » utilisent le format héros paysage (recadrage). Faut-il un format
+  héros carré ?
+- Lightbox : navigation précédent/suivant au clavier et par balayage ? Afficher les infos
+  seulement si `afficher_infos` ?
+- Apparitions au scroll : fondu léger via `IntersectionObserver`, ou en CSS pur avec
+  `animation-timeline: view()` (sans JS, mais support navigateur partiel) ?
+- Thème sombre (`prefers-color-scheme`) : les tokens sont prêts à recevoir une variante.
+- Statistiques respectueuses de la vie privée, sans cookies (GoatCounter, Plausible…) si besoin
+  un jour. Il faudra alors ajouter le domaine à la CSP.

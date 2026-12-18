@@ -1,0 +1,64 @@
+---
+import type { Reglages } from '../lib/content';
+import { url } from '../lib/url';
+import { encoderEntites } from '../lib/email';
+
+interface Props {
+  reglages: Reglages;
+  aPropos: boolean;
+}
+const { reglages, aPropos } = Astro.props;
+const { email, instagram } = reglages;
+
+// E-mail encodé en entités HTML : invisible pour la plupart des robots qui
+// lisent le source brut, transparent pour le navigateur et les lecteurs d'écran.
+const lienEmail = email
+  ? `<a href="${encoderEntites(`mailto:${email}`)}">${encoderEntites(email)}</a>`
+  : undefined;
+---
+
+<footer class="pied">
+  {(email || instagram || aPropos) && (
+    <ul class="pied__liens" role="list">
+      {lienEmail && <li set:html={lienEmail} />}
+      {instagram && (
+        <li>
+          <a href={instagram.url} rel="noopener noreferrer">
+            <span class="sr-only">Instagram : </span>
+            {instagram.label}
+          </a>
+        </li>
+      )}
+      {aPropos && (
+        <li>
+          <a href={url('a-propos/')}>À propos</a>
+        </li>
+      )}
+    </ul>
+  )}
+</footer>
+
+<style>
+  .pied {
+    padding: var(--space-5) var(--page-padding) var(--space-4);
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+  }
+
+  .pied__liens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .pied__liens :global(a) {
+    display: inline-block;
+    padding-block: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  .pied__liens :global(a:hover) {
+    color: var(--color-text);
+  }
+</style>

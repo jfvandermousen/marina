@@ -1,0 +1,43 @@
+name: CI
+
+# Lancé sur chaque pull request et chaque push hors main.
+# Sur main, c'est deploy.yml qui l'appelle (workflow_call) après l'optimisation
+# des images, pour que le déploiement n'ait lieu que si la CI passe.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit à vérifier
+        required: false
+        type: string
+
+permissions: {}
+
+jobs:
+  verifier:
+    name: Lint, types, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run check
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build # inclut scripts/check-base.mjs
+

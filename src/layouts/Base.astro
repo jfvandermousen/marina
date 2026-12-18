@@ -1,0 +1,50 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import policeTitre from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import SkipLink from '../components/SkipLink.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getReglages, getAPropos } from '../lib/content';
+
+interface Props {
+  /** Titre de la page ; absent sur l'accueil (le titre est alors le nom de l'artiste). */
+  titre?: string;
+  description?: string;
+  ogImage?: ImageMetadata | undefined;
+  /** JSON-LD propre à la page. */
+  jsonLd?: Record<string, unknown> | undefined;
+  noindex?: boolean;
+}
+
+const { titre, description, ogImage, jsonLd, noindex = false } = Astro.props;
+const reglages = await getReglages();
+const aPropos = await getAPropos();
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preload" href={policeTitre} as="font" type="font/woff2" crossorigin />
+    <SEO
+      reglages={reglages}
+      titre={titre}
+      description={description}
+      ogImage={ogImage}
+      jsonLd={jsonLd}
+      noindex={noindex}
+    />
+  </head>
+  <body>
+    <SkipLink />
+    <Header nom={reglages.nom} estAccueil={titre === undefined} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer reglages={reglages} aPropos={aPropos !== undefined} />
+  </body>
+</html>

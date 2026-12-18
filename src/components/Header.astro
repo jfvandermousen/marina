@@ -1,0 +1,45 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  nom: string;
+  /** Sur l'accueil le nom est le h1 ; ailleurs c'est un lien vers l'accueil. */
+  estAccueil: boolean;
+}
+const { nom, estAccueil } = Astro.props;
+---
+
+<header class="entete">
+  {estAccueil ? (
+    <h1 class="entete__nom">{nom}</h1>
+  ) : (
+    <p class="entete__nom">
+      <a href={url()}>{nom}</a>
+    </p>
+  )}
+</header>
+
+<style>
+  .entete {
+    padding: var(--space-4) var(--page-padding) var(--space-3);
+    text-align: center;
+  }
+
+  .entete__nom {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-title);
+    letter-spacing: var(--letter-spacing-title);
+    line-height: var(--line-height-tight);
+  }
+
+  .entete__nom a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .entete__nom a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+</style>

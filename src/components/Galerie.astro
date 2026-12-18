@@ -1,0 +1,35 @@
+---
+/**
+ * Présentation « Grille asymétrique ». Composant remplaçable : une autre
+ * présentation (une œuvre à la fois, masonry…) reçoit la même prop `oeuvres`.
+ * Les tailles viennent de src/lib/layout.ts ; le CSS des spans est généré.
+ */
+import type { Oeuvre as OeuvreData } from '../lib/content';
+import { calculerGrille } from '../lib/layout';
+import Oeuvre from './Oeuvre.astro';
+import './Galerie.css';
+import './Galerie.grid.css';
+
+interface Props {
+  oeuvres: OeuvreData[];
+  /** Libellé accessible de la liste. */
+  label?: string;
+}
+const { oeuvres, label = 'Œuvres' } = Astro.props;
+
+const grille = calculerGrille(
+  oeuvres.map((o) => ({
+    width: o.image.width,
+    height: o.image.height,
+    miseEnAvant: o.miseEnAvant,
+  })),
+);
+---
+
+<section class="galerie" aria-label={label} data-presentation="grille">
+  <ul class="galerie__liste" role="list">
+    {oeuvres.map((oeuvre, i) => (
+      <Oeuvre oeuvre={oeuvre} case={grille[i]!} index={i} />
+    ))}
+  </ul>
+</section>

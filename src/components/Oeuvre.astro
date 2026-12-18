@@ -1,0 +1,95 @@
+---
+/**
+ * Une case de la galerie. Prévu pour les effets futurs :
+ * - data-id / data-index / data-format pour la lightbox et les apparitions ;
+ * - .oeuvre__infos (masqué visuellement) contient déjà les infos à afficher.
+ * La future lightbox ouvrira un <dialog> à partir de ces données.
+ */
+import { Picture } from 'astro:assets';
+import type { Oeuvre } from '../lib/content';
+import type { CaseGrille } from '../lib/layout';
+
+/** 'cover' remplit la case (recadrage) ; 'contain' montre l'image entière sur fond uni. */
+const AJUSTEMENT: 'cover' | 'contain' = 'cover';
+
+interface Props {
+  oeuvre: Oeuvre;
+  case: CaseGrille;
+  index: number;
+}
+const { oeuvre, case: c, index } = Astro.props;
+const { spans } = c;
+const aDesInfos =
+  oeuvre.afficherInfos && Boolean(oeuvre.titre || oeuvre.technique || oeuvre.texte || oeuvre.date);
+const dateLisible = oeuvre.date?.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long' });
+---
+
+<li
+  class="oeuvre"
+  id={`oeuvre-${oeuvre.id}`}
+  data-id={oeuvre.id}
+  data-index={index}
+  data-format={c.format}
+  data-ajustement={AJUSTEMENT}
+  data-infos={aDesInfos ? 'oui' : undefined}
+  data-cm={spans.mobile.col}
+  data-rm={spans.mobile.row}
+  data-ct={spans.tablet.col}
+  data-rt={spans.tablet.row}
+  data-cd={spans.desktop.col}
+  data-rd={spans.desktop.row}
+>
+  <Picture
+    class="oeuvre__image"
+    src={oeuvre.image}
+    alt={oeuvre.alt}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    widths={c.widths}
+    sizes={c.sizes}
+    loading={c.prioritaire ? 'eager' : 'lazy'}
+    fetchpriority={c.prioritaire ? 'high' : 'auto'}
+    decoding={c.prioritaire ? 'sync' : 'async'}
+    quality={80}
+  />
+  {aDesInfos && (
+    <div class="oeuvre__infos sr-only">
+      {oeuvre.titre && <p class="oeuvre__titre">{oeuvre.titre}</p>}
+      {oeuvre.technique && <p class="oeuvre__technique">{oeuvre.technique}</p>}
+      {dateLisible && (
+        <p class="oeuvre__date">
+          <time datetime={oeuvre.date?.toISOString().slice(0, 10)}>{dateLisible}</time>
+        </p>
+      )}
+      {oeuvre.texte && <p class="oeuvre__texte">{oeuvre.texte}</p>}
+    </div>
+  )}
+</li>
+
+<style>
+  .oeuvre {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-placeholder);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
+  }
+
+  .oeuvre :global(picture) {
+    height: 100%;
+  }
+
+  .oeuvre :global(.oeuvre__image) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .oeuvre[data-ajustement='contain'] {
+    background-color: var(--color-surface);
+  }
+
+  .oeuvre[data-ajustement='contain'] :global(.oeuvre__image) {
+    object-fit: contain;
+  }
+</style>

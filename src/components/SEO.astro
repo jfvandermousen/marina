@@ -1,0 +1,66 @@
+---
+/**
+ * Toutes les métadonnées : title, description, canonical, Open Graph,
+ * Twitter card, favicons et JSON-LD. Aucune URL écrite en dur : tout passe par
+ * Astro.site + BASE_URL (voir src/config.ts).
+ */
+import { getImage } from 'astro:assets';
+import type { Reglages } from '../lib/content';
+import { url } from '../lib/url';
+
+interface Props {
+  reglages: Reglages;
+  titre?: string | undefined;
+  description?: string | undefined;
+  ogImage?: ImageMetadata | undefined;
+  jsonLd?: Record<string, unknown> | undefined;
+  noindex: boolean;
+}
+
+const { reglages, titre, description, ogImage, jsonLd, noindex } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+
+const titreComplet = titre ? `${titre} — ${reglages.nom}` : reglages.nom;
+const desc = description ?? reglages.description;
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const og = ogImage
+  ? await getImage({ src: ogImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+  : undefined;
+const ogUrl = og ? new URL(og.src, site).href : undefined;
+
+// « </script> » ne doit jamais apparaître dans le JSON inline.
+const jsonLdTexte = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
+---
+
+<title>{titreComplet}</title>
+<meta name="description" content={desc} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+<link rel="icon" href={url('favicon-32.png')} type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+<link rel="sitemap" href={url('sitemap-index.xml')} />
+<meta name="theme-color" content="#f4f8fc" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content={reglages.nom} />
+<meta property="og:title" content={titreComplet} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={canonical} />
+{og && ogUrl && (
+  <>
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Collage de ${reglages.nom}`} />
+  </>
+)}
+<meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={titreComplet} />
+<meta name="twitter:description" content={desc} />
+{ogUrl && <meta name="twitter:image" content={ogUrl} />}
+
+{jsonLdTexte && <script type="application/ld+json" is:inline set:html={jsonLdTexte} />}

@@ -1,0 +1,113 @@
+# Configuration de Pages CMS (https://app.pagescms.org)
+# Ce fichier ne dépend d'aucun choix de design : il décrit seulement le contenu.
+
+media:
+  # Les images sont rangées dans src/assets (et non public/) pour qu'Astro les optimise.
+  input: src/assets/collages
+  # Chemin écrit dans les fiches : relatif à src/content/oeuvres/xxx.md,
+  # il pointe vers src/assets/collages/ et est résolu par le helper image() d'Astro.
+  output: ../../assets/collages
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: oeuvres
+    label: Œuvres
+    type: collection
+    path: src/content/oeuvres
+    # Date + heure de création : nom de fichier lisible et toujours unique.
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    create:
+      label: Ajouter une œuvre
+    view:
+      fields: [image, titre, date]
+      primary: titre
+      sort: [date, titre]
+      search: [titre, technique]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: image
+        label: Image
+        type: image
+        required: true
+        description: Le collage (JPG, PNG ou WebP). Les très grandes images sont réduites automatiquement.
+      - name: titre
+        label: Titre
+        type: string
+        description: Facultatif. Sert aussi de description de l'image pour les personnes malvoyantes.
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+        description: Facultatif. Les œuvres sont classées de la plus récente à la plus ancienne.
+      - name: technique
+        label: Technique
+        type: string
+        description: 'Facultatif. Par exemple : collage papier, 30 × 40 cm.'
+      - name: texte
+        label: Texte
+        type: text
+        description: Facultatif. Quelques mots sur l'œuvre.
+      - name: afficher_infos
+        label: Afficher les infos
+        type: boolean
+        default: false
+        description: Cochez pour montrer le titre, la technique et le texte avec l'image.
+      - name: mise_en_avant
+        label: Mettre en avant
+        type: boolean
+        default: false
+        description: Cochez pour afficher cette œuvre en grand dans la galerie.
+      - name: publie
+        label: Visible sur le site
+        type: boolean
+        default: true
+        description: Décochez pour cacher l'œuvre sans la supprimer.
+
+  - name: reglages
+    label: Réglages du site
+    type: file
+    path: src/content/site/reglages.json
+    format: json
+    fields:
+      - name: nom
+        label: Nom affiché
+        type: string
+        required: true
+        description: Le nom en haut du site.
+      - name: description
+        label: Phrase de présentation
+        type: text
+        required: true
+        description: Une phrase courte, montrée par Google et lors des partages sur les réseaux.
+      - name: email
+        label: Adresse e-mail
+        type: string
+        description: Facultatif. Affichée en bas du site.
+        pattern:
+          regex: '^$|^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: Ce n'est pas une adresse e-mail valide.
+      - name: instagram
+        label: Instagram
+        type: string
+        description: 'Facultatif. Le nom du compte, par exemple : @marina.collages'
+
+  - name: a-propos
+    label: À propos
+    type: file
+    path: src/content/site/a-propos.md
+    fields:
+      - name: titre
+        label: Titre de la page
+        type: string
+        default: À propos
+      - name: body
+        label: Texte
+        type: rich-text
+        options:
+          media: false
+        description: Si ce texte est vide, la page « À propos » n'apparaît pas sur le site.
