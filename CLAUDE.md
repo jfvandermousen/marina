@@ -29,6 +29,8 @@ collections (Zod, `image()`) · sharp · `@astrojs/sitemap` · Node 24.
 - **CSP** : `security.csp` d'Astro (meta + hashes). Pas de `unsafe-inline`. **`frame-ancestors`
   ne fonctionne pas en balise meta** (ni `report-uri`, ni `sandbox`) ; GitHub Pages ne permet pas
   d'en-têtes HTTP. La CSP n'est pas active en `astro dev` : tester sur `build` + `preview`.
+- **En construction** : `EN_CONSTRUCTION` (`src/config.ts`) → `noindex` sur toutes les pages et
+  robots.txt sans sitemap. Le passer à `false` au lancement, puis déclarer le site dans Search Console.
 - **E-mail** : encodé en entités HTML (pas de JS).
 - **Police** : Cormorant Garamond 500, sous-ensemble latin, `@fontsource`, préchargée.
 - **ESLint 10** + `eslint-plugin-jsx-a11y-x` (fork : `eslint-plugin-jsx-a11y` ne supporte pas

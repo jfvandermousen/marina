@@ -5,6 +5,7 @@
  * Astro.site + BASE_URL (voir src/config.ts).
  */
 import { getImage } from 'astro:assets';
+import { EN_CONSTRUCTION } from '../config';
 import type { Reglages } from '../lib/content';
 import { url } from '../lib/url';
 
@@ -36,7 +37,7 @@ const jsonLdTexte = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : u
 <title>{titreComplet}</title>
 <meta name="description" content={desc} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex" />}
+{(noindex || EN_CONSTRUCTION) && <meta name="robots" content="noindex" />}
 
 <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
 <link rel="icon" href={url('favicon-32.png')} type="image/png" sizes="32x32" />

@@ -113,7 +113,9 @@ premier ajout réel dans Pages CMS.**
    permissions minimales).
 4. Connecter le repo sur <https://app.pagescms.org>, puis inviter l'artiste par e-mail
    depuis les réglages de collaboration du projet. Elle n'a pas besoin de compte GitHub.
-5. Déclarer `https://jfvandermousen.github.io/marina/` dans Google Search Console.
+5. Au lancement : passer `EN_CONSTRUCTION` à `false` dans `src/config.ts` (tant qu'il vaut
+   `true`, toutes les pages sont en `noindex`), puis déclarer
+   `https://jfvandermousen.github.io/marina/` dans Google Search Console.
 
 Workflows :
 

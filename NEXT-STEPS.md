@@ -1,6 +1,6 @@
 # NEXT STEPS
 
-_Mis à jour le 2026-12-18 — phases 1 à 9 terminées, outillage allégé (9.4)._
+_Mis à jour le 2026-12-18 — phases 1 à 9 terminées ; site en ligne « en construction » (9.5)._
 
 ## 1. Pour Claude Code
 
@@ -24,10 +24,9 @@ _Mis à jour le 2026-12-18 — phases 1 à 9 terminées, outillage allégé (9.4
 - Vérifier une fois à la main l'accessibilité et Lighthouse (DevTools) avant la mise en ligne
   (les tests automatiques axe/Lighthouse ont été retirés).
 - Lancer `actionlint` sur `.github/workflows/` (je n'ai pas pu le télécharger).
-- Settings > Pages > Source : « GitHub Actions ».
-- Settings > Actions > General > Workflow permissions : « Read and write permissions ».
 - Connecter le repo sur app.pagescms.org et inviter l'artiste par e-mail.
-- Déclarer `https://jfvandermousen.github.io/marina/` dans Google Search Console.
+- Au lancement : `EN_CONSTRUCTION = false` dans `src/config.ts`, puis déclarer
+  `https://jfvandermousen.github.io/marina/` dans Google Search Console.
 - Importer les vraies images : `npm run import -- "/chemin/du/dossier"` (option `--date-fichier`).
 - Remplir `reglages.json` (e-mail, Instagram) et `a-propos.md`, ou laisser l'artiste le faire.
 - Remplacer `[PRÉNOM À COMPLÉTER]` dans `GUIDE-ARTISTE.md`.

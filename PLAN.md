@@ -97,6 +97,9 @@ Légende : `- [ ]` à faire · `- [~]` en cours · `- [x]` terminé (avec résum
 - [x] 9.4 Allègement de l'outillage (2026-12-18)
   - ✔ Retrait de Playwright, axe, Lighthouse CI (`tests/e2e`, `playwright.config.ts`, `lighthouserc.json`, `scripts/screenshots.mjs`, étapes CI). `node_modules` : 486 → 272 Mo. Vérifs a11y/perf désormais manuelles (README). Les étapes 6.1, 6.3 et 8.2 ne sont plus automatisées.
 
+- [x] 9.5 Interrupteur « en construction » + repo public + Pages (2026-12-18)
+  - ✔ `EN_CONSTRUCTION` dans `src/config.ts` : `noindex` partout, pas de sitemap dans robots.txt (pas de `Disallow`, pour que le `noindex` soit lu). Repo public, Pages en « GitHub Actions », workflows en écriture.
+
 ## Phase 10 — Effets (plus tard)
 
 - [ ] 10.1 Lightbox `<dialog>` accessible (piège de focus, Échap, retour du focus)
