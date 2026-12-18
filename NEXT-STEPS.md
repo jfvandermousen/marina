@@ -4,8 +4,9 @@ _Mis à jour le 2026-12-18 — phases 1 à 9 terminées, outillage allégé (9.4
 
 ## 1. Pour Claude Code
 
-1. Après la première mise en ligne : vérifier les deux workflows sur GitHub (premier run de
-   `deploy.yml`, recommit d'images, absence de boucle) et corriger si besoin.
+1. Premier run de `deploy.yml` (2026-12-18, repo privé) : optimisation, CI, build OK ; seul
+   « Déployer » échoue (Pages non activé, normal). Après activation de Pages : vérifier le
+   déploiement, un recommit d'images et l'absence de boucle.
 2. Après le premier ajout réel dans Pages CMS : confirmer le chemin écrit par Pages CMS
    (`image: ../../assets/collages/…`), les miniatures dans la liste et le nom de fichier généré.
 3. Avec les vraies œuvres : régler `SPANS` / `SEUILS` dans `src/lib/layout.ts` (trous de la
