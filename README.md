@@ -81,9 +81,12 @@ constante `AJUSTEMENT` dans `Oeuvre.astro` ; l'ordre de tri avec `ORDRE_DATE` da
 
 ### Import depuis le disque
 
+Déposer les originaux dans `creations/` (à la racine, **ignoré par Git** : le repo est public et
+les originaux peuvent contenir des métadonnées), puis :
+
 ```sh
-npm run import -- "/chemin/vers/le/dossier"              # sans date
-npm run import -- "/chemin/vers/le/dossier" --date-fichier
+npm run import -- creations                  # sans date
+npm run import -- creations --date-fichier   # date = date de modification du fichier
 ```
 
 Les originaux ne sont jamais modifiés. Chaque image est réduite à 2800 px max (sans

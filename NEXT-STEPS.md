@@ -12,8 +12,9 @@ _Mis à jour le 2026-12-18 — phases 1 à 9 terminées ; site en ligne « en co
 3. Avec les vraies œuvres : régler `SPANS` / `SEUILS` dans `src/lib/layout.ts` (trous de la
    grille), puis vérifier à la main sur `build` + `preview` : largeurs 320→1920 px, zoom 200 %,
    Lighthouse DevTools (mobile), axe DevTools.
-4. Supprimer les 12 œuvres de test (`src/content/oeuvres/*.md`, `src/assets/collages/*.jpg`,
-   `scripts/import-manifest.json`) quand les vraies images sont importées.
+4. ✔ (2026-12-19) Œuvres de test supprimées ; 20 vraies œuvres importées depuis `creations/`
+   (dossier ignoré par Git : originaux jamais publiés). Fiches `1.md`…`20.md` sans titre ni date
+   (tri par nom). Images 469 à 2000 px de large (la 16 est petite).
 5. Phase 10 — effets : lightbox `<dialog>` d'abord, puis apparitions au scroll, puis transitions.
 
 ## 2. Pour moi
@@ -27,7 +28,8 @@ _Mis à jour le 2026-12-18 — phases 1 à 9 terminées ; site en ligne « en co
 - Connecter le repo sur app.pagescms.org et inviter l'artiste par e-mail.
 - Au lancement : `EN_CONSTRUCTION = false` dans `src/config.ts`, puis déclarer
   `https://jfvandermousen.github.io/marina/` dans Google Search Console.
-- Importer les vraies images : `npm run import -- "/chemin/du/dossier"` (option `--date-fichier`).
+- Nouvelles images : les déposer dans `creations/` puis `npm run import -- creations`.
+- Compléter titres, dates et techniques des 20 œuvres (Pages CMS ou fiches `.md`).
 - Remplir `reglages.json` (e-mail, Instagram) et `a-propos.md`, ou laisser l'artiste le faire.
 - Remplacer `[PRÉNOM À COMPLÉTER]` dans `GUIDE-ARTISTE.md`.
 - Valider le design : police Cormorant Garamond 500, fond ciel `#f4f8fc`, favicon (nuage).
