@@ -1,12 +1,10 @@
 name: CI
 
-# Lancé sur chaque pull request et chaque push hors main.
+# Lancé sur chaque pull request (pas sur les push de branche : doublon).
 # Sur main, c'est deploy.yml qui l'appelle (workflow_call) après l'optimisation
 # des images, pour que le déploiement n'ait lieu que si la CI passe.
 on:
   pull_request:
-  push:
-    branches-ignore: [main]
   workflow_call:
     inputs:
       ref:

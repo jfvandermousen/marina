@@ -122,7 +122,7 @@ premier ajout réel dans Pages CMS.**
 
 Workflows :
 
-- `ci.yml` : PR et branches hors `main` (lint, types, tests, build, `npm audit`) ;
+- `ci.yml` : chaque pull request (lint, types, tests, build, `npm audit`) ;
 - `deploy.yml` : push sur `main` → optimisation des images → CI → build → déploiement.
 
 ## Passer au domaine perso
