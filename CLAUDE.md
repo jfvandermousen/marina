@@ -18,7 +18,8 @@ collections (Zod, `image()`) · sharp · `@astrojs/sitemap` · Node 24.
 - **SITE/BASE** : uniquement dans `src/config.ts`. Tout chemin interne passe par `url()`
   (`src/lib/url.ts`) ou `import.meta.env.BASE_URL`. `scripts/check-base.mjs` fait échouer le build
   sinon. `trailingSlash: 'always'`.
-- **Images** : dans `src/assets/collages/` (pas `public/`). `.pages.yml` → `media.output:
+- **Images** : dans `src/assets/collages/` (pas `public/`). Originaux dans `creations/` (ignoré
+  par Git : repo public, EXIF/GPS) → `npm run import -- creations`. `.pages.yml` → `media.output:
 ../../assets/collages` (chemin relatif à la fiche, résolu par `image()`).
 - **Données** : seul `src/lib/content.ts` lit `astro:content`. Champs vides de Pages CMS (`''`)
   → `undefined` dans le schéma.

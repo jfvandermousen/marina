@@ -4,3 +4,6 @@ dist/
 .DS_Store
 src/components/Galerie.grid.css
 scripts/fixtures/
+
+# Originaux des œuvres (jamais publiés : poids, métadonnées, GPS). Importer avec npm run import -- creations
+creations/

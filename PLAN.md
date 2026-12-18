@@ -82,7 +82,7 @@ Légende : `- [ ]` à faire · `- [~]` en cours · `- [x]` terminé (avec résum
 - [x] 8.1 `scripts/optimize-images.mjs` (images > 2800 px ou > 2 Mo)
   - ✔ `scripts/optimize-images.mjs` : idempotent (2ᵉ passage = aucune modification).
 - [x] 8.2 `ci.yml` (lint, check, tests, build, check-base, axe, LHCI, npm audit)
-  - ✔ PR + push hors main + `workflow_call(ref)`. `permissions: {}` global, `contents: read` au job, SHA épinglés, `persist-credentials: false`. Chaîne complète rejouée en local : OK. Pas encore exécuté sur GitHub.
+  - ✔ PR + `workflow_call(ref)` (push hors main retiré le 2026-12-19 : doublon). `permissions: {}` global, `contents: read` au job, SHA épinglés, `persist-credentials: false`. Chaîne complète rejouée en local : OK. Validé sur GitHub.
 - [x] 8.3 `deploy.yml` (optimize-images → CI → build → deploy-pages, concurrency, SHA épinglés)
   - ✔ push main + `workflow_dispatch`, `concurrency: pages`. optimize-images (seul `contents: write`) → CI réutilisée sur le SHA recommité → `withastro/action` v6.1.4 → `deploy-pages` v5.0.1. Anti-boucle : GITHUB_TOKEN + idempotence + garde acteur bot. YAML validé ; actionlint non lancé ; pas encore exécuté sur GitHub.
 
