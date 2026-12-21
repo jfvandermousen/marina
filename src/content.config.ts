@@ -19,6 +19,8 @@ const oeuvres = defineCollection({
         z.coerce.date().optional(),
       ),
       technique: optionalText,
+      /** Nom de la collection (série) : alimente le menu. Facultatif. */
+      collection: optionalText,
       texte: optionalText,
       afficher_infos: z
         .boolean()

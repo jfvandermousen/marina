@@ -18,6 +18,7 @@ export interface Oeuvre {
   date?: Date | undefined;
   technique?: string | undefined;
   texte?: string | undefined;
+  collection?: string | undefined;
   afficherInfos: boolean;
   miseEnAvant: boolean;
 }
@@ -73,6 +74,7 @@ export async function getOeuvres(): Promise<Oeuvre[]> {
       date: data.date,
       technique: data.technique,
       texte: data.texte,
+      collection: data.collection,
       afficherInfos: data.afficher_infos,
       miseEnAvant: data.mise_en_avant,
     }))
@@ -92,4 +94,34 @@ export async function getAPropos() {
   if (!entree || !entree.body || entree.body.trim() === '') return undefined;
   const { Content } = await render(entree);
   return { titre: entree.data.titre ?? 'À propos', Content };
+}
+
+export interface Collection {
+  nom: string;
+  slug: string;
+}
+
+/** « Été 2024 — Série n°1 » → « ete-2024-serie-n-1 ». */
+export function slugifier(texte: string): string {
+  return texte
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Collections présentes dans les œuvres publiées, dans l'ordre de première
+ * apparition (donc l'ordre des œuvres). Les noms identiques à la casse près
+ * sont fusionnés ; le premier nom rencontré est gardé.
+ */
+export function listerCollections(oeuvres: Pick<Oeuvre, 'collection'>[]): Collection[] {
+  const vues = new Map<string, Collection>();
+  for (const { collection } of oeuvres) {
+    if (!collection) continue;
+    const slug = slugifier(collection);
+    if (slug && !vues.has(slug)) vues.set(slug, { nom: collection, slug });
+  }
+  return [...vues.values()];
 }

@@ -1,0 +1,24 @@
+---
+/** Une page par collection (/collections/<slug>/), générée d'après les fiches. */
+import Base from '../../layouts/Base.astro';
+import Accrochage from '../../components/Accrochage.astro';
+import { getOeuvres, listerCollections, slugifier } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const oeuvres = await getOeuvres();
+  return listerCollections(oeuvres).map((c) => ({
+    params: { collection: c.slug },
+    props: {
+      nom: c.nom,
+      oeuvres: oeuvres.filter((o) => o.collection && slugifier(o.collection) === c.slug),
+    },
+  }));
+}
+
+const { nom, oeuvres } = Astro.props;
+---
+
+<Base titre={nom} ogImage={oeuvres[0]?.image}>
+  <h1 class="sr-only">{nom}</h1>
+  <Accrochage oeuvres={oeuvres} label={nom} />
+</Base>

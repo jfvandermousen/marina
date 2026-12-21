@@ -1,12 +1,23 @@
 ---
 import { url } from '../lib/url';
+import type { Collection } from '../lib/content';
 
 interface Props {
   nom: string;
   /** Sur l'accueil le nom est le h1 ; ailleurs c'est un lien vers l'accueil. */
   estAccueil: boolean;
+  /** Collections du menu (vide : pas de menu). */
+  collections: Collection[];
+  aPropos: boolean;
 }
-const { nom, estAccueil } = Astro.props;
+const { nom, estAccueil, collections, aPropos } = Astro.props;
+
+const liens = [
+  ...(collections.length > 0 ? [{ href: url(), label: 'Tout' }] : []),
+  ...collections.map((c) => ({ href: url(`collections/${c.slug}/`), label: c.nom })),
+  ...(aPropos ? [{ href: url('a-propos/'), label: 'À propos' }] : []),
+];
+const courant = Astro.url.pathname;
 ---
 
 <header class="entete">
@@ -17,17 +28,36 @@ const { nom, estAccueil } = Astro.props;
       <a href={url()}>{nom}</a>
     </p>
   )}
+  {liens.length > 0 && (
+    <nav class="entete__menu" aria-label="Collections">
+      <ul role="list">
+        {liens.map((l) => (
+          <li>
+            <a href={l.href} aria-current={l.href === courant ? 'page' : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
 </header>
 
 <style>
   .entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    max-width: var(--page-max);
+    margin-inline: auto;
     padding: var(--space-4) var(--page-padding) var(--space-3);
-    text-align: center;
   }
 
   .entete__nom {
     font-family: var(--font-serif);
-    font-size: var(--font-size-title);
+    font-size: var(--font-size-name);
     font-weight: var(--font-weight-title);
     letter-spacing: var(--letter-spacing-title);
     line-height: var(--line-height-tight);
@@ -38,8 +68,33 @@ const { nom, estAccueil } = Astro.props;
     text-decoration: none;
   }
 
-  .entete__nom a:hover {
+  .entete__menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .entete__menu a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    font-size: var(--font-size-small);
+    letter-spacing: var(--letter-spacing-nav);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .entete__menu a:hover,
+  .entete__menu a[aria-current='page'] {
+    color: var(--color-text);
     text-decoration: underline;
     text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+
+  @media (max-width: 39.99rem) {
+    .entete {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 </style>

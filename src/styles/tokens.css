@@ -4,27 +4,30 @@
  * Contrastes vérifiés (WCAG AA) : voir tests/unit/contrast.test.ts.
  */
 :root {
-  /* Couleurs — ciel pâle de Magritte */
-  --color-bg: #f4f8fc;
-  --color-surface: #e8f0f8;
-  --color-text: #1a2633;
-  --color-text-muted: #4b5b6b;
-  --color-accent: #1f5c94;
-  --color-focus: #1f5c94;
-  --color-focus-halo: #f4f8fc;
-  --color-placeholder: #dde7f1;
+  /* Couleurs — mur blanc de galerie, encre presque noire */
+  --color-bg: #ffffff;
+  --color-surface: #f3f3f1;
+  --color-text: #161616;
+  --color-text-muted: #676767;
+  --color-accent: #161616;
+  --color-focus: #161616;
+  --color-focus-halo: #ffffff;
+  --color-placeholder: #f0f0ee;
+  --color-rule: #e4e4e2;
 
   /* Typographie */
-  --font-serif:
-    'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', palatino, georgia, serif;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
-  --font-weight-title: 500;
+  --font-serif: italiana, didot, 'Bodoni 72', 'Iowan Old Style', georgia, serif;
+  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+  --font-weight-title: 400;
+  --font-size-caption: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --font-size-name: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
   --font-size-small: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
   --font-size-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --font-size-title: clamp(1.75rem, 1.3rem + 2vw, 3rem);
   --line-height-base: 1.6;
   --line-height-tight: 1.1;
-  --letter-spacing-title: 0.02em;
+  --letter-spacing-title: 0.01em;
+  --letter-spacing-nav: 0.02em;
 
   /* Espacements fluides */
   --space-1: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem);
@@ -32,10 +35,11 @@
   --space-3: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
   --space-4: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
   --space-5: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --space-6: clamp(4rem, 2.5rem + 6vw, 9rem);
 
   /* Grille : UNE seule valeur d'espacement */
   --gap: clamp(0.5rem, 0.3rem + 0.9vw, 1.25rem);
-  --page-max: 110rem;
+  --page-max: 90rem;
   --page-padding: var(--space-3);
   --measure: 38rem;
 

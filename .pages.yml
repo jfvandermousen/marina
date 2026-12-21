@@ -48,6 +48,10 @@ content:
         label: Technique
         type: string
         description: 'Facultatif. Par exemple : collage papier, 30 × 40 cm.'
+      - name: collection
+        label: Collection
+        type: string
+        description: Facultatif. Nom de la série (ex. « Intérieurs »). Chaque collection apparaît dans le menu du site ; écrire le nom exactement de la même façon pour toutes les œuvres de la série.
       - name: texte
         label: Texte
         type: text

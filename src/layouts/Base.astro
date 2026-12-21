@@ -1,12 +1,14 @@
 ---
-import '@fontsource/cormorant-garamond/latin-500.css';
-import policeTitre from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import '@fontsource/italiana/latin-400.css';
+import '@fontsource/hanken-grotesk/latin-400.css';
+import policeTitre from '@fontsource/italiana/files/italiana-latin-400-normal.woff2?url';
+import policeTexte from '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import SkipLink from '../components/SkipLink.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getReglages, getAPropos } from '../lib/content';
+import { getReglages, getAPropos, getOeuvres, listerCollections } from '../lib/content';
 
 interface Props {
   /** Titre de la page ; absent sur l'accueil (le titre est alors le nom de l'artiste). */
@@ -21,6 +23,7 @@ interface Props {
 const { titre, description, ogImage, jsonLd, noindex = false } = Astro.props;
 const reglages = await getReglages();
 const aPropos = await getAPropos();
+const collections = listerCollections(await getOeuvres());
 ---
 
 <!doctype html>
@@ -30,6 +33,7 @@ const aPropos = await getAPropos();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preload" href={policeTitre} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeTexte} as="font" type="font/woff2" crossorigin />
     <SEO
       reglages={reglages}
       titre={titre}
@@ -41,7 +45,12 @@ const aPropos = await getAPropos();
   </head>
   <body>
     <SkipLink />
-    <Header nom={reglages.nom} estAccueil={titre === undefined} />
+    <Header
+      nom={reglages.nom}
+      estAccueil={titre === undefined}
+      collections={collections}
+      aPropos={aPropos !== undefined}
+    />
     <main id="contenu" tabindex="-1">
       <slot />
     </main>

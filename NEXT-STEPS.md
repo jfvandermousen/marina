@@ -4,6 +4,12 @@ _Mis à jour le 2026-12-18 — phases 1 à 9 terminées ; site en ligne « en co
 
 ## 1. Pour Claude Code
 
+0. Branche `design-v2` (variante à valider, non fusionnée) : fond blanc, Italiana + Hanken
+   Grotesk, présentation « Accrochage » (`Accrochage.astro`, `src/lib/accrochage.ts` : asymétrique
+   sans recadrage, une colonne sur mobile, nom de l'œuvre sous l'image), menu des collections
+   (champ `collection`, pages `/collections/<slug>/`). Collections « A/B/C » provisoires dans les
+   fiches : à remplacer par les vrais noms. `Galerie.astro` reste disponible.
+
 1. Premier run de `deploy.yml` (2026-12-18, repo privé) : optimisation, CI, build OK ; seul
    « Déployer » échoue (Pages non activé, normal). Après activation de Pages : vérifier le
    déploiement, un recommit d'images et l'absence de boucle.

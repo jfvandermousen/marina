@@ -1,0 +1,95 @@
+/*
+ * Accrochage : positions définies dans src/lib/accrochage.ts.
+ * data-d = position ordinateur (12 colonnes), data-t = position tablette (8 colonnes).
+ * Points de rupture : 40rem (640px) et 64rem (1024px), identiques à accrochage.ts.
+ */
+.accrochage {
+  --decalage: clamp(2rem, 1rem + 4vw, 6rem);
+
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-4) var(--page-padding) 0;
+}
+
+.accrochage__liste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-5);
+  align-items: start;
+}
+
+.accrochage__image {
+  width: 100%;
+  height: auto;
+  background-color: var(--color-placeholder);
+}
+
+.accrochage__nom {
+  margin-block-start: var(--space-2);
+  font-size: var(--font-size-caption);
+  letter-spacing: var(--letter-spacing-nav);
+  color: var(--color-text);
+}
+
+/* Tablette : 8 colonnes */
+@media (min-width: 40rem) {
+  .accrochage__liste {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: var(--space-4);
+    row-gap: var(--space-5);
+  }
+
+  [data-t='0'] {
+    grid-column: 1 / span 5;
+  }
+  [data-t='1'] {
+    grid-column: 6 / span 3;
+    margin-block-start: calc(var(--decalage) * 2);
+  }
+  [data-t='2'] {
+    grid-column: 2 / span 4;
+  }
+  [data-t='3'] {
+    grid-column: 6 / span 3;
+    margin-block-start: calc(var(--decalage) * 3);
+  }
+}
+
+/* Ordinateur : 12 colonnes */
+@media (min-width: 64rem) {
+  .accrochage__liste {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-4);
+    row-gap: var(--space-6);
+  }
+
+  .accrochage__oeuvre {
+    margin-block-start: 0;
+  }
+
+  [data-d='0'] {
+    grid-column: 1 / span 5;
+  }
+  [data-d='1'] {
+    grid-column: 8 / span 4;
+    margin-block-start: calc(var(--decalage) * 3);
+  }
+  [data-d='2'] {
+    grid-column: 2 / span 4;
+  }
+  [data-d='3'] {
+    grid-column: 7 / span 5;
+    margin-block-start: calc(var(--decalage) * 2);
+  }
+  [data-d='4'] {
+    grid-column: 4 / span 6;
+  }
+  [data-d='5'] {
+    grid-column: 1 / span 4;
+    margin-block-start: var(--decalage);
+  }
+  [data-d='6'] {
+    grid-column: 7 / span 3;
+    margin-block-start: calc(var(--decalage) * 3);
+  }
+}

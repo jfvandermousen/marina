@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Galerie from '../components/Galerie.astro';
+import Accrochage from '../components/Accrochage.astro';
 import { getOeuvres, getReglages } from '../lib/content';
 import { galerieJsonLd } from '../lib/jsonld';
 
@@ -11,5 +11,5 @@ const jsonLd = galerieJsonLd(reglages, oeuvres, new URL(Astro.url.pathname, site
 ---
 
 <Base ogImage={oeuvres[0]?.image} jsonLd={jsonLd}>
-  <Galerie oeuvres={oeuvres} />
+  <Accrochage oeuvres={oeuvres} />
 </Base>

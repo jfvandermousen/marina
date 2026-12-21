@@ -1,0 +1,57 @@
+---
+/**
+ * Présentation « Accrochage » : œuvres en entier (aucun recadrage), largeurs et
+ * décalages variés sur tablette et ordinateur, une colonne sur mobile.
+ * Seul le nom de l'œuvre est affiché sous l'image.
+ * Positions : src/lib/accrochage.ts → data-d / data-t → Accrochage.css.
+ */
+import { Picture } from 'astro:assets';
+import type { Oeuvre } from '../lib/content';
+import { accrocher } from '../lib/accrochage';
+import './Accrochage.css';
+
+/** Affiché quand l'œuvre n'a pas de titre. */
+const SANS_TITRE = 'Sans titre';
+
+interface Props {
+  oeuvres: Oeuvre[];
+  /** Libellé accessible de la liste. */
+  label?: string;
+}
+const { oeuvres, label = 'Œuvres' } = Astro.props;
+---
+
+<section class="accrochage" aria-label={label}>
+  <ul class="accrochage__liste" role="list">
+    {oeuvres.map((oeuvre, i) => {
+      const a = accrocher(i, oeuvre.image.width);
+      return (
+        <li
+          class="accrochage__oeuvre"
+          id={`oeuvre-${oeuvre.id}`}
+          data-id={oeuvre.id}
+          data-index={i}
+          data-d={a.ordinateur}
+          data-t={a.tablette}
+        >
+          <figure>
+            <Picture
+              class="accrochage__image"
+              src={oeuvre.image}
+              alt={oeuvre.alt}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpg"
+              widths={a.widths}
+              sizes={a.sizes}
+              loading={a.prioritaire ? 'eager' : 'lazy'}
+              fetchpriority={a.prioritaire ? 'high' : 'auto'}
+              decoding={a.prioritaire ? 'sync' : 'async'}
+              quality={80}
+            />
+            <figcaption class="accrochage__nom">{oeuvre.titre ?? SANS_TITRE}</figcaption>
+          </figure>
+        </li>
+      );
+    })}
+  </ul>
+</section>
